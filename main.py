@@ -37,6 +37,13 @@ def main() -> int:
         print("gate FAIL: written entry does not pass the gate", file=sys.stderr)
         return 1
 
+    # Length alone is not proof the line survived the trip to disk.
+    # An excuse only lands if every word arrives intact, so demand an
+    # exact round trip: what we read back must equal what we meant.
+    if written != text:
+        print("gate FAIL: written entry differs from the intended line", file=sys.stderr)
+        return 1
+
     print(f"gate PASS: {len(written)} chars")
     print(written)
     return 0
